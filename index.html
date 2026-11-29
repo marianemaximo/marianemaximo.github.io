@@ -487,7 +487,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     dpr = Math.min(devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.round(Math.min(127, W * H / 9565));
+    const n = Math.round(Math.min(146, W * H / 8317));
     pts = Array.from({ length: n }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: 1.4 + Math.random() * 2.2, f: i % 17 === 0, ph: Math.random() * 6.28 }));
   }
   function frame(t) {
