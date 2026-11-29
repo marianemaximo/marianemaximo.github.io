@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariane Maximo, cientista de dados</title>
+<meta name="description" content="Cientista de dados com foco em fraude e risco de crédito: validação sem vazamento, testes A/B e decisões medidas em dinheiro.">
+<meta property="og:title" content="Mariane Maximo, cientista de dados">
+<meta property="og:description" content="Fraude, risco de crédito e testes A/B. Projetos com rigor estatístico e impacto financeiro.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://marianemaximo.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316202E'/%3E%3Cpath d='M6 24 Q12 6 16 16 T26 8' stroke='%2346B3AE' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EEF2F3;
+    --panel: #F8FAFA;
+    --ink: #16202E;
+    --graphite: #5A6472;
+    --grid: #D3DBE0;
+    --teal: #0E7C7B;
+    --teal-soft: rgba(14,124,123,.16);
+    --crimson: #B5263A;
+    --crimson-soft: rgba(181,38,58,.16);
+    --sans: "Schibsted Grotesk", system-ui, sans-serif;
+    --serif: "Newsreader", Georgia, serif;
+    --measure: 66ch;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1.125rem/1.65 var(--serif);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--teal); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 2px; }
+  h1, h2, h3, .sans { font-family: var(--sans); }
+  .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* top bar */
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.5rem 0; font: 500 .95rem/1.2 var(--sans); }
+  .top strong { font-weight: 700; letter-spacing: -.01em; }
+  .top nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+  .top nav a { color: var(--ink); text-decoration: none; }
+  .top nav a:hover { color: var(--teal); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; padding: clamp(2rem, 6vw, 5rem) 0 clamp(3rem, 7vw, 6rem); }
+  .hero h1 { font-weight: 800; font-size: clamp(2.2rem, 4.3vw, 3.5rem); line-height: 1.04; letter-spacing: -.035em; margin: 0 0 1.5rem; }
+  .hero h1 .quiet { color: var(--graphite); font-weight: 600; }
+  .lede { max-width: 46ch; margin: 0 0 1.75rem; }
+  .who { font: 500 1rem/1.5 var(--sans); color: var(--graphite); margin: 0 0 2rem; }
+  .who b { color: var(--ink); font-weight: 700; }
+  .links { display: flex; flex-wrap: wrap; gap: .75rem; font-family: var(--sans); }
+  .btn { display: inline-block; padding: .7rem 1.15rem; border-radius: 999px; font: 600 .95rem/1 var(--sans); text-decoration: none; border: 1.5px solid var(--ink); color: var(--ink); }
+  .btn.primary { background: var(--ink); color: var(--paper); }
+  .btn:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+  /* threshold lab */
+  .lab { margin: 0; background: var(--panel); border: 1px solid var(--grid); border-radius: 18px; padding: 1.4rem 1.4rem 1.2rem; }
+  .lab h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 .2rem; letter-spacing: -.01em; }
+  .lab .hint { font: 400 .92rem/1.45 var(--sans); color: var(--graphite); margin: 0 0 1rem; }
+  .lab svg { display: block; width: 100%; height: auto; touch-action: none; cursor: ew-resize; }
+  .legend { display: flex; gap: 1.1rem; font: 500 .82rem/1 var(--sans); color: var(--graphite); margin: .5rem 0 1rem; }
+  .legend i { display: inline-block; width: .75rem; height: .75rem; border-radius: 3px; margin-right: .35rem; vertical-align: -1px; }
+  .slider { width: 100%; accent-color: var(--ink); margin: 0 0 1rem; }
+  .readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 0; }
+  .readout div { border-top: 2px solid var(--grid); padding-top: .55rem; }
+  .readout dt { font: 500 .8rem/1.3 var(--sans); color: var(--graphite); }
+  .readout dd { margin: .2rem 0 0; font: 700 1.45rem/1.1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .readout .cost { border-top-color: var(--ink); }
+  .verdict { font: 500 .92rem/1.45 var(--sans); margin: 1rem 0 0; min-height: 2.7em; }
+  .fine { font: 400 .78rem/1.4 var(--sans); color: var(--graphite); margin: .6rem 0 0; }
+
+  /* sections */
+  section { padding: clamp(3rem, 7vw, 5.5rem) 0; border-top: 1px solid var(--grid); }
+  .sec-head { display: grid; grid-template-columns: 1fr 2.4fr; gap: 2rem; }
+  .sec-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin: 0; }
+  .sec-head > p { margin: 0; max-width: var(--measure); color: var(--graphite); }
+
+  /* projects */
+  .projects { margin-top: 3rem; display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+  .proj { display: grid; grid-template-columns: 1fr 2.4fr; gap: 2rem; }
+  .proj .meta { font: 500 .9rem/1.5 var(--sans); color: var(--graphite); }
+  .proj .meta strong { display: block; color: var(--ink); font-weight: 700; font-size: 1rem; margin-bottom: .35rem; }
+  .proj .meta a { display: inline-block; margin-top: .6rem; font-weight: 600; }
+  .proj h3 { font-size: clamp(1.35rem, 2.4vw, 1.75rem); font-weight: 700; letter-spacing: -.02em; line-height: 1.2; margin: 0 0 .9rem; max-width: 30ch; }
+  .proj p { margin: 0 0 1.1rem; max-width: var(--measure); }
+  .nums { display: flex; flex-wrap: wrap; gap: 1.75rem 2.5rem; margin: 1.4rem 0 0; padding: 0; list-style: none; }
+  .nums li { font: 400 .88rem/1.35 var(--sans); color: var(--graphite); max-width: 17ch; }
+  .nums b { display: block; font: 800 1.9rem/1 var(--sans); color: var(--ink); letter-spacing: -.03em; margin-bottom: .3rem; font-variant-numeric: tabular-nums; }
+  .proj.featured .nums b { color: var(--teal); }
+
+  /* experience timeline */
+  .timeline { margin: 3rem 0 0; padding: 0; list-style: none; }
+  .timeline li { display: grid; grid-template-columns: 1fr 2.4fr; gap: 2rem; padding: 0 0 2.5rem; position: relative; }
+  .timeline .when { font: 500 .92rem/1.5 var(--sans); color: var(--graphite); }
+  .timeline .what { border-left: 2px solid var(--grid); padding-left: 1.5rem; position: relative; }
+  .timeline .what::before { content: ""; position: absolute; left: -7px; top: .45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--teal); }
+  .timeline li:first-child .what::before { background: var(--teal); }
+  .timeline h3 { font-size: 1.2rem; font-weight: 700; margin: 0; letter-spacing: -.01em; }
+  .timeline .org { font: 500 .95rem/1.4 var(--sans); color: var(--graphite); margin: .15rem 0 .7rem; }
+  .timeline p { margin: 0 0 .6rem; max-width: var(--measure); }
+  .timeline ul { margin: 0; padding-left: 1.1rem; max-width: var(--measure); }
+  .timeline ul li { display: list-item; padding: 0 0 .35rem; }
+
+  /* education + skills */
+  .two { display: grid; grid-template-columns: 1fr 2.4fr; gap: 2rem; margin-top: 3rem; }
+  .edu { margin: 0; padding: 0; list-style: none; }
+  .edu li { padding: 0 0 1.2rem; }
+  .edu b { font: 700 1.05rem/1.3 var(--sans); display: block; }
+  .edu span { color: var(--graphite); font-size: 1rem; }
+  .stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.5rem 2rem; margin: 0; }
+  .stack dt { font: 700 .95rem/1.3 var(--sans); margin-bottom: .3rem; }
+  .stack dd { margin: 0; color: var(--graphite); font-size: 1rem; }
+
+  /* contact */
+  .contact { background: var(--ink); color: var(--paper); border-top: 0; }
+  .contact .sec-head > p { color: #B9C3CE; }
+  .contact a { color: #7FD3CF; }
+  .contact a:hover { color: #fff; }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 2.5rem; font: 700 clamp(1.2rem, 2.4vw, 1.6rem)/1.2 var(--sans); letter-spacing: -.02em; }
+  footer { background: var(--ink); color: #8A96A3; font: 400 .85rem/1.4 var(--sans); padding: 0 0 2.5rem; }
+
+  @media (max-width: 860px) {
+    .hero, .sec-head, .proj, .timeline li, .two { grid-template-columns: 1fr; }
+    .hero { gap: 2.5rem; }
+    .proj, .sec-head, .two { gap: 1rem; }
+    .timeline li { gap: .5rem; }
+    .top nav { display: none; }
+  }
+  @media (max-width: 420px) {
+    .readout dd { font-size: 1.15rem; }
+    .lab { padding: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <strong>Mariane Maximo</strong>
+    <nav aria-label="Seções">
+      <a href="#projetos">Projetos</a>
+      <a href="#experiencia">Experiência</a>
+      <a href="#formacao">Formação</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Antes de construir o modelo, pergunte se ele deve existir. <span class="quiet">Depois, meça quanto ele vale.</span></h1>
+        <p class="lede">Sou cientista de dados e trabalho com fraude e risco de crédito. Valido sem vazamento, escolho modelos com teste A/B e traduzo cada decisão em dinheiro.</p>
+        <p class="who"><b>Cientista de dados</b>, mestre em Biometria pela UNESP e formada em Física Médica. Python, SQL, PySpark e Databricks. Inglês avançado.</p>
+        <div class="links">
+          <a class="btn primary" href="#projetos">Ver projetos</a>
+          <a class="btn" href="https://www.linkedin.com/in/mariane-maximo-mr/">LinkedIn</a>
+          <a class="btn" href="https://github.com/marianemaximo">GitHub</a>
+        </div>
+      </div>
+
+      <figure class="lab" aria-labelledby="lab-title">
+        <h2 id="lab-title">Onde bloquear uma transação?</h2>
+        <p class="hint">Arraste o limiar. Acima dele, a transação é bloqueada. Veja quanto custam as fraudes perdidas e os clientes bloqueados por engano.</p>
+        <svg id="chart" viewBox="0 0 520 230" role="img" aria-label="Distribuição dos scores de transações legítimas e de fraudes, com a linha do limiar de decisão"></svg>
+        <div class="legend"><span><i style="background:var(--teal)"></i>Legítimas</span><span><i style="background:var(--crimson)"></i>Fraudes</span></div>
+        <label for="t" class="sans" style="font:500 .85rem/1 var(--sans);color:var(--graphite)">Limiar de bloqueio: <span id="tval">75</span></label>
+        <input id="t" class="slider" type="range" min="10" max="95" step="1" value="75">
+        <dl class="readout">
+          <div><dt>Fraudes detectadas</dt><dd id="r-recall">–</dd></div>
+          <div><dt>Bloqueios indevidos</dt><dd id="r-fp">–</dd></div>
+          <div class="cost"><dt>Perda evitada</dt><dd id="r-saved">–</dd></div>
+        </dl>
+        <p class="verdict" id="verdict" aria-live="polite"></p>
+        <p class="fine">Simulação ilustrativa: 10 mil transações, 0,2% de fraude, bloqueio indevido custa R$ 5 e fraude perdida custa R$ 140. As curvas mostram cada grupo na sua própria escala.</p>
+      </figure>
+    </div>
+
+    <section id="projetos">
+      <div class="sec-head">
+        <h2>Projetos</h2>
+        <p>Cada projeto começa por uma pergunta de negócio e termina com uma resposta honesta, inclusive quando a resposta é “não”. Código, notebooks e premissas estão no GitHub.</p>
+      </div>
+
+      <div class="projects">
+        <article class="proj featured">
+          <div class="meta">
+            <strong>Risco de crédito</strong>
+            LendingClub, 18 mil empréstimos (2007–2010). Scorecard com WoE e regressão logística.
+            <br><a href="https://github.com/marianemaximo/modelo-risco-credito-proprio">Ver no GitHub</a>
+          </div>
+          <div>
+            <h3>Vale a pena ter um modelo próprio, ou a régua de risco que já existe resolve?</h3>
+            <p>Validei fora do tempo, com treino no passado e teste em safras que o modelo nunca viu. O scorecard ordena o risco melhor que o grade da LendingClub em todos os meses do teste. Mas reprovar clientes só pelo risco reduziu o lucro. O valor apareceu ao combinar o modelo com o preço, aprovando apenas empréstimos com valor esperado positivo.</p>
+            <ul class="nums">
+              <li><b>0,696</b>AUC do scorecard, contra 0,651 da régua</li>
+              <li><b>+0,045</b>ganho de AUC, IC 95% de +0,032 a +0,059</li>
+              <li><b>6,5%</b>retorno sobre o capital, contra 3,3% antes</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="meta">
+            <strong>Fraude em cartão</strong>
+            Dados muito desbalanceados (~0,2% de fraude). Anomalias, boosting e calibração.
+            <br><a href="https://github.com/marianemaximo/credit-card-fraud-detection">Ver no GitHub</a>
+          </div>
+          <div>
+            <h3>Um modelo que acerta 99,8% das transações pode não detectar nenhuma fraude. Ele reduz perdas de verdade?</h3>
+            <p>Comparei SMOTE, undersampling e pesos de classe, detecção de anomalias e quatro classificadores, com intervalos de confiança por bootstrap. PR-AUC e custo em dinheiro separaram os modelos; a ROC-AUC não. Registrei também um resultado negativo: a regra “ótima na teoria” perdeu para um limiar simples por causa da calibração.</p>
+            <ul class="nums">
+              <li><b>84%</b>da perda evitada no teste (IC 95%: 72–92%)</li>
+              <li><b>~91%</b>do desempenho supervisionado com Isolation Forest, sem rótulos</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="meta">
+            <strong>MLOps</strong>
+            MLflow, FastAPI, Docker e GitHub Actions.
+            <br><a href="https://github.com/marianemaximo/fraud-detection-mlops">Ver no GitHub</a>
+          </div>
+          <div>
+            <h3>Como colocar um modelo de fraude em produção e decidir, com dados, quando trocá-lo?</h3>
+            <p>Treino rastreado no MLflow, API que divide o tráfego entre o modelo atual e o candidato, e análise do teste A/B com intervalo de confiança. O candidato pareceu melhor, mas o intervalo cruzou o zero, então a regra mandou manter o modelo atual e coletar mais dados. Inclui monitoramento de drift e CI com 24 testes.</p>
+            <ul class="nums">
+              <li><b>A/B</b>champion × challenger com bootstrap</li>
+              <li><b>PSI</b>alerta de drift por variável</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="meta">
+            <strong>Séries temporais e grafos</strong>
+            Inadimplência do SFN, Banco Central (mar/2011 a set/2026).
+            <br><a href="https://github.com/marianemaximo/credito-series-temporais-grafos">Ver no GitHub</a>
+          </div>
+          <div>
+            <h3>A topologia de um grafo de quantis ajuda a prever a inadimplência?</h3>
+            <p>Transformei a série em uma rede (grafos de quantis, o mesmo método do meu mestrado com EEG) e testei em 91 previsões walk-forward contra cinco baselines, com Diebold-Mariano e correção de Holm. Resposta honesta: o grafo descreve bem a dinâmica, mas não melhora a previsão. O ganho robusto vem da sazonalidade.</p>
+            <ul class="nums">
+              <li><b>91</b>previsões fora da amostra, sem vazamento</li>
+              <li><b>30</b>configurações no teste de robustez</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="experiencia">
+      <div class="sec-head">
+        <h2>Experiência</h2>
+        <p>De sinais de EEG a fraude bancária: o mesmo cuidado com validação, estatística e o que o resultado significa para quem decide.</p>
+      </div>
+      <ol class="timeline" reversed>
+        <li>
+          <div class="when">out. 2025 até hoje<br>Remoto</div>
+          <div class="what">
+            <h3>Cientista de Dados</h3>
+            <div class="org">Bradesco</div>
+            <ul>
+              <li>Modelos preditivos e de detecção de anomalias para identificar fraudes em contratos de clientes.</li>
+              <li>Desenho e análise de testes A/B para escolher modelos de Machine Learning de fraude.</li>
+              <li>Otimização de processos e de fluxos de captação por parceiros, com aumento de receita estimado em R$ 2 milhões.</li>
+              <li>Pipelines em Python, SQL, PySpark e Databricks, e integração de modelos via APIs.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <div class="when">mar. 2024 a mai. 2025<br>Botucatu, SP</div>
+          <div class="what">
+            <h3>Analista de Dados</h3>
+            <div class="org">Consult Radiometria e Qualidade</div>
+            <p>Estruturei bases operacionais, criei relatórios gerenciais e padronizei dados de várias fontes para acompanhar indicadores e melhorar processos.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">mar. 2022 a mar. 2024<br>Botucatu, SP</div>
+          <div class="what">
+            <h3>Pesquisadora</h3>
+            <div class="org">UNESP</div>
+            <p>Modelos de classificação a partir de séries temporais de EEG (grafos de quantis + SVM) para apoio ao diagnóstico do TEA, identificando as regiões cerebrais mais relevantes.</p>
+          </div>
+        </li>
+        <li>
+          <div class="when">nov. 2020 a jul. 2021</div>
+          <div class="what">
+            <h3>Gerente de Comunicação</h3>
+            <div class="org">IBB Júnior, empresa júnior</div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="formacao">
+      <div class="sec-head">
+        <h2>Formação e ferramentas</h2>
+        <p>A base em física e estatística é o que sustenta o rigor dos modelos.</p>
+      </div>
+      <div class="two">
+        <ul class="edu">
+          <li><b>Mestrado em Biometria</b><span>UNESP</span></li>
+          <li><b>Bacharelado em Física Médica</b><span>UNESP</span></li>
+          <li><b>Tecnólogo em Ciência de Dados</b><span>Estácio</span></li>
+        </ul>
+        <dl class="stack">
+          <div><dt>Modelagem</dt><dd>Scikit-learn, XGBoost, LightGBM, regressão logística, scorecards, detecção de anomalias</dd></div>
+          <div><dt>Estatística</dt><dd>Testes A/B, bootstrap, séries temporais, testes de hipótese, calibração</dd></div>
+          <div><dt>Dados</dt><dd>Python, SQL, PySpark, Databricks, Pandas</dd></div>
+          <div><dt>Produção</dt><dd>MLflow, FastAPI, Docker, Git, GitHub Actions, Power BI</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+</div>
+
+<section class="contact" id="contato">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Vamos conversar</h2>
+      <p>Estou aberta a vagas de cientista de dados, principalmente em fraude, risco de crédito e experimentação.</p>
+    </div>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/mariane-maximo-mr/">LinkedIn</a>
+      <a href="https://github.com/marianemaximo">GitHub</a>
+      <a href="https://orcid.org/0000-0002-0730-9890">ORCID</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">Mariane Maximo, São Paulo, 2026.</div></footer>
+
+<script>
+(() => {
+  const W = 520, H = 230, padL = 8, padR = 8, padT = 14, padB = 30;
+  const N = 10000, RATE = 0.002, FP_COST = 5, FN_COST = 140;
+  const L = { mu: 25, sd: 10 }, F = { mu: 65, sd: 14 };
+  const nF = N * RATE, nL = N - nF;
+  const svg = document.getElementById('chart');
+  const slider = document.getElementById('t');
+  const NS = 'http://www.w3.org/2000/svg';
+  const x = v => padL + (v / 100) * (W - padL - padR);
+  const pdf = (v, d) => Math.exp(-0.5 * ((v - d.mu) / d.sd) ** 2) / (d.sd * Math.sqrt(2 * Math.PI));
+  const erf = z => { const t = 1 / (1 + 0.3275911 * Math.abs(z)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z); return z >= 0 ? y : -y; };
+  const cdf = (v, d) => 0.5 * (1 + erf((v - d.mu) / (d.sd * Math.SQRT2)));
+  const peak = Math.max(pdf(L.mu, L), pdf(F.mu, F));
+  const y = p => padT + (1 - p / peak) * (H - padT - padB);
+  const el = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+
+  const cost = t => { const fp = nL * (1 - cdf(t, L)); const fn = nF * cdf(t, F); return { fp, fn, c: FP_COST * fp + FN_COST * fn }; };
+  let best = 0, bestC = Infinity;
+  for (let t = 0; t <= 100; t += 0.5) { const c = cost(t).c; if (c < bestC) { bestC = c; best = t; } }
+  const baseline = nF * FN_COST;
+
+  // axis + ticks
+  svg.append(el('line', { x1: padL, x2: W - padR, y1: H - padB, y2: H - padB, stroke: '#C2CCD3' }));
+  for (let v = 0; v <= 100; v += 25) {
+    const tx = el('text', { x: x(v), y: H - 10, 'text-anchor': v === 0 ? 'start' : v === 100 ? 'end' : 'middle', fill: '#5A6472', 'font-size': 11, 'font-family': 'Schibsted Grotesk, sans-serif' });
+    tx.textContent = v; svg.append(tx);
+  }
+  const lab = el('text', { x: W / 2, y: H - 10, 'text-anchor': 'middle', fill: '#5A6472', 'font-size': 11, 'font-family': 'Schibsted Grotesk, sans-serif' });
+  lab.textContent = ''; svg.append(lab);
+
+  // shaded error areas (updated) and curves
+  const fpArea = el('path', { fill: 'rgba(14,124,123,.22)' });
+  const fnArea = el('path', { fill: 'rgba(181,38,58,.22)' });
+  svg.append(fpArea, fnArea);
+  const curve = d => { let s = ''; for (let v = 0; v <= 100; v += 1) s += (v ? 'L' : 'M') + x(v).toFixed(1) + ' ' + y(pdf(v, d)).toFixed(1); return s; };
+  svg.append(el('path', { d: curve(L), fill: 'none', stroke: '#0E7C7B', 'stroke-width': 2.5 }));
+  svg.append(el('path', { d: curve(F), fill: 'none', stroke: '#B5263A', 'stroke-width': 2.5 }));
+  const area = (d, from, to) => { let s = `M${x(from).toFixed(1)} ${H - padB}`; for (let v = from; v <= to + 1e-9; v += 0.5) s += `L${x(v).toFixed(1)} ${y(pdf(v, d)).toFixed(1)}`; return s + `L${x(to).toFixed(1)} ${H - padB}Z`; };
+
+  // optimum marker
+  svg.append(el('line', { x1: x(best), x2: x(best), y1: padT + 4, y2: H - padB, stroke: '#16202E', 'stroke-dasharray': '2 4', 'stroke-width': 1 }));
+  const opt = el('text', { x: x(best) + 6, y: padT + 10, fill: '#16202E', 'font-size': 11, 'font-family': 'Schibsted Grotesk, sans-serif' });
+  opt.textContent = 'menor custo'; svg.append(opt);
+
+  // threshold handle
+  const line = el('line', { y1: 2, y2: H - padB, stroke: '#16202E', 'stroke-width': 2.5 });
+  const knob = el('circle', { r: 7, cy: H - padB, fill: '#16202E' });
+  svg.append(line, knob);
+
+  const fmt = n => n.toLocaleString('pt-BR', { maximumFractionDigits: 0 });
+  const out = { recall: r => document.getElementById('r-recall').textContent = r, fp: r => document.getElementById('r-fp').textContent = r, saved: r => document.getElementById('r-saved').textContent = r };
+
+  function update(t) {
+    t = Math.max(10, Math.min(95, t));
+    slider.value = Math.round(t);
+    document.getElementById('tval').textContent = Math.round(t);
+    line.setAttribute('x1', x(t)); line.setAttribute('x2', x(t)); knob.setAttribute('cx', x(t));
+    fpArea.setAttribute('d', area(L, t, 100));
+    fnArea.setAttribute('d', area(F, 0, t));
+    const { fp, fn, c } = cost(t);
+    out.recall(Math.round(100 * (1 - fn / nF)) + '%');
+    out.fp(fmt(fp));
+    const saved = 1 - c / baseline;
+    out.saved((saved < 0 ? '−' : '') + Math.abs(Math.round(100 * saved)) + '%');
+    const v = document.getElementById('verdict');
+    if (Math.abs(t - best) <= 2) v.textContent = 'Este é o ponto de menor custo: equilibra fraudes perdidas e clientes bloqueados.';
+    else if (t < best) v.textContent = `Rígido demais: bloqueia ${fmt(fp)} clientes legítimos para pegar poucas fraudes a mais.`;
+    else v.textContent = `Permissivo demais: deixa passar ${fn.toFixed(1).replace('.', ',')} de cada ${fmt(nF)} fraudes.`;
+  }
+
+  slider.addEventListener('input', e => update(+e.target.value));
+  const fromPointer = e => { const r = svg.getBoundingClientRect(); const v = ((e.clientX - r.left) / r.width * W - padL) / (W - padL - padR) * 100; update(v); };
+  let drag = false;
+  svg.addEventListener('pointerdown', e => { drag = true; svg.setPointerCapture(e.pointerId); fromPointer(e); });
+  svg.addEventListener('pointermove', e => { if (drag) fromPointer(e); });
+  svg.addEventListener('pointerup', () => { drag = false; });
+  update(+slider.value);
+})();
+</script>
+</body>
+</html>
