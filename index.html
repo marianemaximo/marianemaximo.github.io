@@ -150,13 +150,8 @@
   .tile .go { margin-top: auto; padding-top: .8rem; font: 600 .88rem/1 var(--sans); color: var(--rim); }
 
   /* about */
-  .story { max-width: 70ch; margin: 2.2rem auto 0; text-align: center; }
-  .story blockquote { font: 700 clamp(1.35rem, 2.6vw, 1.8rem)/1.35 var(--serif); margin: 0 0 2rem; background: linear-gradient(100deg, var(--ink) 30%, var(--rim)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .story p { color: #C9D4E6; margin: 0 0 1.1rem; }
-  .years { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 2.2rem 0 0; padding: 0; list-style: none; }
-  .years li { font-size: .85rem; border: 1px solid var(--line); border-radius: 999px; padding: .45rem .85rem; color: var(--muted); }
-  .years b { font: 500 .8rem/1 var(--mono); color: var(--cyan); margin-right: .45rem; }
-  .timeline { position: relative; margin: 4rem 0 0; padding: 0; list-style: none; }
+  .story { max-width: var(--measure); margin: 2rem 0 0 calc(25% + 3.5rem); font-size: 1.12rem; line-height: 1.7; color: #C9D4E6; }
+  .timeline { position: relative; margin: 3rem 0 0; padding: 0; list-style: none; }
   .timeline::before, .timeline .fill { content: ""; position: absolute; left: calc(25% + 1rem); top: .4rem; bottom: 0; width: 2px; background: var(--line); }
   .timeline .fill { background: linear-gradient(var(--cyan), var(--violet), var(--magenta)); transform-origin: top; transform: scaleY(0); }
   .timeline > li { display: grid; grid-template-columns: 25% 1fr; gap: 2rem; padding: 0 0 2.6rem; position: relative; }
@@ -194,6 +189,7 @@
     .grid { grid-template-columns: 1fr; }
     .svc-body { padding-left: 0; }
     details.svc summary { grid-template-columns: 2.2rem 1fr auto; }
+    .story { margin-left: 0; }
     .timeline::before, .timeline .fill { left: 0; }
     .timeline > li { grid-template-columns: 1fr; gap: .3rem; padding-left: 1.5rem; }
     .timeline .when { text-align: left; }
@@ -396,54 +392,45 @@
         <span class="tag" data-type>sobre</span>
         <h2>Minha história</h2>
       </div>
-      <div class="story rv">
-        <blockquote>Antes de construir o modelo, pergunte se ele deve existir. Depois, meça quanto ele vale.</blockquote>
-        <p>Comecei na Física Médica e fui para o mestrado em Biometria na UNESP, onde transformei sinais de EEG em grafos para apoiar o diagnóstico do autismo. Foi ali que aprendi a desconfiar de resultados bons demais e a validar com cuidado.</p>
-        <p>Depois levei esse rigor para dados de negócio: primeiro organizando bases e indicadores, e hoje no Bradesco, com modelos de fraude e testes A/B para escolher qual modelo vai para produção.</p>
-        <ul class="years">
-          <li><b>2020</b>Empresa júnior</li>
-          <li><b>2022</b>Pesquisa com EEG</li>
-          <li><b>2024</b>Analista de dados</li>
-          <li><b>2025</b>Bradesco</li>
-        </ul>
-      </div>
+      <p class="story rv">Sou formada em Física Médica e cheguei aos dados pela pesquisa. Hoje trabalho com fraude no Bradesco. Da pesquisa trouxe o hábito de validar com cuidado e desconfiar de resultados bons demais. No mercado, aprendi a medir o resultado em reais.</p>
 
       <ol class="timeline" id="timeline">
         <span class="fill" aria-hidden="true"></span>
         <li class="rv">
-          <div class="when">out. 2025 até hoje<br>Remoto</div>
+          <div class="when">2020 a 2021</div>
           <div class="what">
-            <h3>Cientista de Dados</h3>
-            <div class="org">Bradesco</div>
+            <h3>Graduação e empresa júnior</h3>
+            <div class="org">Gerente de Comunicação na IBB Júnior</div>
+            <p>Durante a graduação em Física Médica, cuidei da comunicação da empresa júnior do instituto.</p>
+          </div>
+        </li>
+        <li class="rv">
+          <div class="when">2022 a 2024</div>
+          <div class="what">
+            <h3>Mestrado e pesquisa</h3>
+            <div class="org">Pesquisadora e mestranda em Biometria na UNESP</div>
+            <p>Transformei sinais de EEG em grafos e treinei modelos de classificação (SVM) para apoiar o diagnóstico do autismo, identificando as regiões do cérebro que mais pesavam na decisão.</p>
+          </div>
+        </li>
+        <li class="rv">
+          <div class="when">2024 a 2025</div>
+          <div class="what">
+            <h3>Dados para a gestão</h3>
+            <div class="org">Analista de Dados na Consult Radiometria e Qualidade</div>
+            <p>Organizei bases de várias fontes, padronizei os dados e montei relatórios para a gestão acompanhar indicadores e melhorar processos.</p>
+          </div>
+        </li>
+        <li class="rv">
+          <div class="when">2025 até hoje</div>
+          <div class="what">
+            <h3>Ciência de dados em fraude</h3>
+            <div class="org">Cientista de Dados no Bradesco</div>
             <ul>
               <li>Modelos preditivos e de detecção de anomalias para identificar fraudes em contratos de clientes.</li>
-              <li>Desenho e análise de testes A/B para escolher modelos de Machine Learning de fraude.</li>
-              <li>Otimização de fluxos de captação por parceiros, com aumento de receita estimado em R$ 2 milhões.</li>
-              <li>Pipelines em Python, SQL, PySpark e Databricks, e integração de modelos via APIs.</li>
+              <li>Testes A/B para decidir qual modelo de fraude vai para produção.</li>
+              <li>Otimização da captação por parceiros, com aumento de receita estimado em R$ 2 milhões.</li>
+              <li>Pipelines em Python, SQL, PySpark e Databricks, com modelos integrados via APIs.</li>
             </ul>
-          </div>
-        </li>
-        <li class="rv">
-          <div class="when">mar. 2024 a mai. 2025<br>Botucatu, SP</div>
-          <div class="what">
-            <h3>Analista de Dados</h3>
-            <div class="org">Consult Radiometria e Qualidade</div>
-            <p>Estruturei bases operacionais, criei relatórios gerenciais e padronizei dados de várias fontes para acompanhar indicadores e melhorar processos.</p>
-          </div>
-        </li>
-        <li class="rv">
-          <div class="when">mar. 2022 a mar. 2024<br>Botucatu, SP</div>
-          <div class="what">
-            <h3>Pesquisadora</h3>
-            <div class="org">UNESP</div>
-            <p>Modelos de classificação a partir de séries temporais de EEG (grafos de quantis + SVM) para apoio ao diagnóstico do TEA, identificando as regiões cerebrais mais relevantes.</p>
-          </div>
-        </li>
-        <li class="rv">
-          <div class="when">nov. 2020 a jul. 2021</div>
-          <div class="what">
-            <h3>Gerente de Comunicação</h3>
-            <div class="org">IBB Júnior, empresa júnior</div>
           </div>
         </li>
       </ol>
