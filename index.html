@@ -139,6 +139,9 @@
   .tile:hover { color: var(--ink); transform: translateY(-4px); border-color: rgba(255,194,236,.35); box-shadow: 0 30px 60px -30px rgba(142,43,240,.6); }
   .tile:hover::before { opacity: 1; }
   .tile[hidden] { display: none; }
+  .tile.wide { grid-column: 1 / -1; flex-direction: row; }
+  .tile.wide .thumb { width: 46%; flex: none; aspect-ratio: auto; align-self: stretch; height: auto; border-bottom: 0; border-right: 1px solid var(--line); }
+  .tile.wide .tile-body { justify-content: center; }
   .thumb { display: block; width: 100%; aspect-ratio: 5 / 3; background: linear-gradient(160deg, #071E36, #050F1C); border-bottom: 1px solid var(--line); }
   .tile-body { padding: 1.2rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
   .tile .kind { font: 400 .76rem/1 var(--mono); color: var(--cyan); }
@@ -187,6 +190,8 @@
     .nav nav a:not(.cta) { display: none; }
     .lab-grid, .two { grid-template-columns: 1fr; }
     .grid { grid-template-columns: 1fr; }
+    .tile.wide { flex-direction: column; }
+    .tile.wide .thumb { width: 100%; aspect-ratio: 5 / 3; border-right: 0; border-bottom: 1px solid var(--line); }
     .svc-body { padding-left: 0; }
     details.svc summary { grid-template-columns: 2.2rem 1fr auto; }
     .story { margin-left: 0; }
@@ -379,6 +384,19 @@
             <ul class="nums">
               <li><b data-count="91">91</b>previsões fora da amostra</li>
               <li><b data-count="30">30</b>configurações de robustez</li>
+            </ul>
+            <span class="go">Ver no GitHub</span>
+          </div>
+        </a>
+        <a class="tile wide rv" data-tags="fraude" href="https://github.com/marianemaximo/fraud-ml-methods" style="view-transition-name:p5">
+          <svg class="thumb" data-thumb="split" viewBox="0 0 500 300" aria-hidden="true"></svg>
+          <div class="tile-body">
+            <span class="kind">fraude · validação</span>
+            <h3>Validação aleatória infla o resultado de um modelo de fraude. Em quanto?</h3>
+            <p>Experimento reproduzível com dados sintéticos: LightGBM, regressão logística e Isolation Forest, validação no tempo e ponto de corte escolhido pelo custo do erro.</p>
+            <ul class="nums">
+              <li><b data-count="2.8" data-dec="1" data-suf="×">2,8×</b>PR-AUC da validação aleatória sobre a no tempo</li>
+              <li><b data-count="99.6" data-dec="1" data-suf="%">99,6%</b>de acurácia em um modelo que não detecta nada</li>
             </ul>
             <span class="go">Ver no GitHub</span>
           </div>
@@ -611,6 +629,17 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
       const nodes = Array.from({ length: 8 }, (_, i) => ({ x: 250 + 150 * Math.cos(i / 8 * 6.283), y: 225 + 52 * Math.sin(i / 8 * 6.283) }));
       for (let i = 0; i < nodes.length; i++) for (let j = 0; j < nodes.length; j++) if (i !== j && rnd() < .28) s.append(el('line', { x1: nodes[i].x, y1: nodes[i].y, x2: nodes[j].x, y2: nodes[j].y, stroke: 'rgba(142,43,240,.55)', 'stroke-width': 1.5 }));
       nodes.forEach((n, i) => s.append(el('circle', { cx: n.x, cy: n.y, r: 8, fill: i % 3 ? '#8E2BF0' : '#D42E9C', stroke: '#E8EEF8', 'stroke-width': 1.2 })));
+    },
+    split(s) {
+      const cell = (x, y, c) => s.append(el('rect', { x, y, width: 16, height: 34, rx: 3, fill: c }));
+      const lab = (x, y, txt, c, sz) => { const t = el('text', { x, y, fill: c, 'font-family': 'JetBrains Mono, monospace', 'font-size': sz || 15 }); t.textContent = txt; s.append(t); };
+      lab(40, 62, 'validação aleatória', '#96A6C0');
+      for (let i = 0; i < 24; i++) cell(40 + i * 18, 76, rnd() < .33 ? '#D42E9C' : '#22A6FF');
+      lab(40, 154, 'PR-AUC 0,090', '#E8EEF8', 18);
+      lab(40, 206, 'validação no tempo', '#96A6C0');
+      for (let i = 0; i < 24; i++) cell(40 + i * 18, 220, i < 16 ? '#22A6FF' : '#D42E9C');
+      lab(40, 284, 'PR-AUC 0,032', '#FFC2EC', 18);
+      lab(330, 154, 'treino', '#22A6FF'); lab(400, 154, 'teste', '#D42E9C');
     }
   };
   document.querySelectorAll('[data-thumb]').forEach(s => draw[s.dataset.thumb](s));
